@@ -630,3 +630,40 @@ Se reutilizaron los componentes `LoadingSpinner`, `EmptyState` (cuando no hay en
 **Prompt:** "Muy bien gemini, necesito que analices todos los logs que hizo cloud, y sigas las mismas directivas que cloud con este proyecto, ni mas ni menos."
 
 **Resultado de la revisión y Cambio:** Se retoma el agente **Google Gemini 3.1 Pro (High)** para continuar desde aquí y seguir exactamente las mismas directivas que el agente anterior. T06 y T07 fueron implementadas correctamente por Claude.
+
+### T08 - Refinamiento y Pruebas en Dispositivo
+
+**Prompt:** El usuario reporta un error al intentar probar la aplicación en su dispositivo: `Failed to resolve the Android SDK path...` y `Error: "adb" no se reconoce como un comando interno o externo...` tras ejecutar `npm run android`. Pide una explicación del problema y agregarlo al proceso.
+
+**Explicación del Error (Respuesta de la IA):** 
+El comando `npm run android` (que ejecuta `expo start --android` por debajo) intenta hacer dos cosas:
+1. Iniciar el servidor local (Metro Bundler).
+2. Conectarse a un Emulador de Android o a un celular conectado por cable USB usando el Android SDK y la herramienta `adb` (Android Debug Bridge) para instalar la app directamente.
+
+El error ocurre porque **no tienes instalado Android Studio ni el SDK de Android** en tu computadora (por eso dice que no encuentra la ruta `C:\Users\IPF-2026\AppData\Local\Android\Sdk` ni reconoce `adb`). 
+
+**Solución para este proyecto:**
+Como la idea es probar el prototipo usando **Expo Go** mediante un código QR (sin necesidad de instalar todo el entorno pesado de Android Studio), el comando correcto que debes ejecutar es:
+
+```bash
+npm start
+```
+*(o `npx expo start`)*
+
+Ese comando solo iniciará el servidor y te mostrará el código QR en la consola. Luego abres la app "Expo Go" en tu celular, escaneas el código QR, y la app se cargará a través de tu red Wi-Fi.
+
+**Cambios Realizados:**
+- Se marcó T08 como en curso en `tasks.md`.
+- Se documentó el error de entorno y la solución en `PROCESO.md`.
+
+### Documentación del Proyecto y Notas Finales
+
+**Prompt:** "quiero que agregues el tema de las skills para las ia, que no las utilizamos, arma el readme de como inicializar el proyecto correctamente y por ultimo añade los modelos de ia que utilizamos que serian gemini 3.1 Pro y Cloude Opus 4.6, sigue las mismas directivas con las que estabas trabajando."
+
+**Respuesta de la IA:** 
+1. **Tema Skills:** Durante el desarrollo de este proyecto dentro del IDE Antigravity, no fue necesario activar ni utilizar `Skills` adicionales (carpetas de instrucciones especializadas), ya que las directivas del Spec-Driven Development, las reglas impuestas en los prompts y el conocimiento nativo de los modelos de IA fueron suficientes para completar las tareas requeridas.
+2. **README:** Creé el archivo `README.md` principal del repositorio. En él detallé qué es el proyecto (Liftoff), qué modelos de IA participaron en su desarrollo guiado (Gemini 3.1 Pro y Claude Opus 4.6), y dejé las instrucciones claras y precisas sobre cómo clonar, instalar dependencias e inicializar el proyecto correctamente usando `npm start` para probarlo con Expo Go, evitando así el error de `npm run android`.
+
+**Cambios Realizados:**
+- Se documentó el uso (o no uso) de Skills en `PROCESO.md`.
+- Creación y redacción completa de `README.md`.
