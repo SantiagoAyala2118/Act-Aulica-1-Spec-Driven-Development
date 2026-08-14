@@ -16,7 +16,10 @@ export default function RootLayout() {
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
+        {/* Ruta para el detalle de un entrenamiento (T04) */}
+        <Stack.Screen name="workout/[id]" options={{ title: 'Detalle' }} />
+        {/* Ruta modal para registrar un nuevo entrenamiento (T05) */}
+        <Stack.Screen name="log-workout" options={{ presentation: 'modal', title: 'Nuevo Entrenamiento' }} />
       </Stack>
       <StatusBar style="auto" />
     </ThemeProvider>

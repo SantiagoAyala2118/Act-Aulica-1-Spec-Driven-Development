@@ -524,3 +524,26 @@ Todas las respuestas están. Ahora falta que las analicemos juntos en clase.
 - Creación de `components/WorkoutCard.tsx`.
 - Creación de `components/LoadingSpinner.tsx`.
 - Creación de `components/EmptyState.tsx`.
+
+### T03 - Pantalla Feed (Navegación y Listado)
+
+**Prompt:** "si empeiza con T03" (Autorización para iniciar T03).
+
+**Respuesta de la IA:** Reconfiguré toda la navegación del proyecto reemplazando la plantilla de Expo por la estructura de Liftoff. Los cambios principales fueron:
+1. Se reescribió `app/(tabs)/_layout.tsx` cambiando las pestañas de "Home/Explore" a "Feed/Perfil" con íconos apropiados.
+2. Se reescribió `app/(tabs)/index.tsx` como la pantalla del Feed: usa `useEffect` para llamar a `api.getFeedWorkouts()` (con su latencia de 800ms), maneja los estados de carga (`LoadingSpinner`) y vacío (`EmptyState`), y renderiza un `FlatList` de `WorkoutCard`. Al tocar una tarjeta, navega a `/workout/[id]`.
+3. Se actualizó `app/_layout.tsx` (root layout) para registrar las rutas `workout/[id]` y `log-workout` que usaremos en tareas futuras.
+4. Se creó `app/(tabs)/profile.tsx` como placeholder para la tarea T07.
+5. Se eliminaron los archivos del template original que ya no se usan (`explore.tsx` y `modal.tsx`).
+
+**Correcciones manuales / Decisiones:**
+- Se eliminaron archivos del template de Expo (`explore.tsx`, `modal.tsx`) que no forman parte de nuestra spec.
+- Se decidió registrar las rutas futuras (`workout/[id]`, `log-workout`) en el root layout desde ahora para evitar errores de navegación.
+
+**Cambios Realizados:**
+- Se marcó T03 como completada en `tasks.md`.
+- Reescritura de `app/(tabs)/_layout.tsx` (tabs: Feed + Perfil).
+- Reescritura de `app/(tabs)/index.tsx` (pantalla Feed).
+- Reescritura de `app/_layout.tsx` (root layout con rutas nuevas).
+- Creación de `app/(tabs)/profile.tsx` (placeholder).
+- Eliminación de `app/(tabs)/explore.tsx` y `app/modal.tsx`.
