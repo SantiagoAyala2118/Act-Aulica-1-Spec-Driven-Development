@@ -505,3 +505,22 @@ Todas las respuestas están. Ahora falta que las analicemos juntos en clase.
 - Creación de `types/index.ts`.
 - Creación de `services/mockData.ts`.
 - Creación de `services/api.ts`.
+
+### T02 - Componentes UI Base
+
+**Prompt:** "si, estoy deacuerdo" (Autorización para iniciar T02).
+
+**Respuesta de la IA:** Creé tres componentes reutilizables dentro de `components/`:
+1. `WorkoutCard.tsx`: Tarjeta visual con avatar (inicial del nombre), nombre del usuario, fecha formateada, título del entrenamiento y una fila de métricas (duración, badge de intensidad con color dinámico, cantidad de ejercicios). Es reutilizable para el Feed y el Profile.
+2. `LoadingSpinner.tsx`: Usa el `ActivityIndicator` nativo de React Native con un mensaje configurable. Se mostrará durante la latencia artificial de los mocks.
+3. `EmptyState.tsx`: Componente adicional (no estaba en la tarea original pero lo exige la spec) para mostrar cuando una lista no tiene datos, con un emoji y mensaje personalizable.
+
+**Correcciones manuales / Decisiones:**
+- Se agregó el componente `EmptyState` que no figuraba en la tarea original pero es obligatorio según la spec (manejo de estados vacíos).
+- Se usó un avatar con la inicial del nombre en lugar de cargar imágenes externas, para evitar problemas de red en la demo.
+
+**Cambios Realizados:**
+- Se marcó T02 como completada en `tasks.md`.
+- Creación de `components/WorkoutCard.tsx`.
+- Creación de `components/LoadingSpinner.tsx`.
+- Creación de `components/EmptyState.tsx`.
