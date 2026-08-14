@@ -491,3 +491,17 @@ Todas las respuestas están. Ahora falta que las analicemos juntos en clase.
 - Se actualizó `PROCESO.md` registrando los pasos de la Etapa 2 y Etapa 3.
 - Se completó el archivo `plan.md` con la arquitectura de carpetas, estrategia de navegación (Tabs + Stack), gestión de estado y mocks.
 - Se completó el archivo `tasks.md` dividiendo el proyecto en 8 tareas atómicas, desde el setup de tipos hasta el refinamiento final, pasando por la lógica de Mocks y AsyncStorage.
+
+## Etapa 5: Implementación (Desarrollo guiado por tareas)
+
+### T01 - Setup de Tipos y Mocks Base
+
+**Prompt:** "si, estoy listo" (Autorización para iniciar T01).
+
+**Respuesta de la IA:** Procedí a crear la estructura de carpetas `types/` y `services/`. Definí las interfaces principales (`User`, `Exercise`, `Workout`) en TypeScript. Luego, creé el archivo `mockData.ts` con usuarios y entrenamientos de prueba. Finalmente, armé `api.ts` con una función `delay()` usando `Promise` y `setTimeout` para simular la latencia de una red real, cumpliendo con la regla de oro de los Mocks.
+
+**Cambios Realizados:**
+- Se marcó T01 como completada en `tasks.md`.
+- Creación de `types/index.ts`.
+- Creación de `services/mockData.ts`.
+- Creación de `services/api.ts`.
