@@ -471,6 +471,13 @@ Todas las respuestas están. Ahora falta que las analicemos juntos en clase.
 
 # Comienzo del proceso de desarrollo y toma de decisiones
 
+## Herramientas SDD y Agentes utilizados
+
+- **Herramienta SDD:** OpenSpec (instalada como dependencia de desarrollo vía `npm install -D openspec`).
+- **Agente de IA inicial:** Google Gemini 3.1 Pro (High) — utilizado para la lectura del proyecto, instalación de OpenSpec, redacción de la spec inicial, plan técnico y tareas.
+- **Cambio de agente:** Se migró a **Claude Opus 4.6 (Thinking)** a partir de la tarea T02, para aprovechar sus capacidades de razonamiento extendido durante la fase de implementación.
+- **IDE:** Google Antigravity (Antigravity IDE).
+
 ## Etapa 2: Especificación
 
 **Prompt:** "queremos crear algo como Liftoff es una aplicación de gimnasio que no solo permite a los usuarios seguir sus entrenamientos, sino que también actúa como una plataforma social donde pueden conectar, competir y compartir su experiencia fitness con amigos y personas que comparten una mentalidad similar."
@@ -547,3 +554,79 @@ Todas las respuestas están. Ahora falta que las analicemos juntos en clase.
 - Reescritura de `app/_layout.tsx` (root layout con rutas nuevas).
 - Creación de `app/(tabs)/profile.tsx` (placeholder).
 - Eliminación de `app/(tabs)/explore.tsx` y `app/modal.tsx`.
+
+### Primera revisión del usuario (tras T01, T02 y T03)
+
+**Prompt:** "Todo lo implementado esta en regla, no te has salido de lo especificado en spec ni tampoco has dejado nada de lado. Lo que podes hacer ahora es agregar que la primera revision fue exitosa, todo lo implementado hasta ahora funciona correctamente y especificar el cambio de agente momentaneo (mas arriba) que es lo que estaria faltando, agregar las herramientas sdd utilizadas y el cambio de agente de Gemini a Claude (en caso de que no se haya hecho ya). Agrega este prompt a PROCESO, y continua con la implementacion de las otras tareas."
+
+**Resultado de la revisión:** ✅ Exitosa. El usuario confirmó que todo lo implementado hasta T03 (tipos, mocks, componentes UI, pantalla Feed con navegación) está en regla, funciona correctamente y se ajusta a la especificación. No se requirieron correcciones.
+
+### T04 - Pantalla Workout Detail
+
+**Prompt:** Continuación automática tras revisión exitosa.
+
+**Respuesta de la IA:** Creé la ruta dinámica `app/workout/[id].tsx` que:
+1. Obtiene el parámetro `id` de la URL usando `useLocalSearchParams` de expo-router.
+2. Llama a `api.getWorkoutById(id)` con latencia artificial de 500ms.
+3. Maneja tres estados: carga (LoadingSpinner), error (entrenamiento no encontrado) y éxito.
+4. Muestra el encabezado con avatar y nombre del usuario, título del entrenamiento, 3 cajas de métricas (duración, intensidad con color dinámico, cantidad de ejercicios) y la lista detallada de ejercicios con series, repeticiones y peso.
+
+**Cambios Realizados:**
+- Se marcó T04 como completada en `tasks.md`.
+- Creación de `app/workout/[id].tsx`.
+
+### T05 - Pantalla Log Workout (UI Formulario)
+
+**Prompt:** Continuación automática tras T04.
+
+**Respuesta de la IA:** Creé la pantalla `app/log-workout.tsx` con un formulario completo que incluye:
+1. Campo de texto para el título de la rutina (con validación: no puede estar vacío).
+2. Campo numérico para la duración en minutos (con validación: debe ser un número mayor a 0).
+3. Selector visual de intensidad con 3 botones (Low/Medium/High) que cambian de color al seleccionarse.
+4. Los errores de validación se muestran en rojo debajo de cada campo al intentar guardar con datos inválidos, y se limpian automáticamente al corregir el dato.
+5. Al guardar exitosamente, muestra una alerta de confirmación y vuelve a la pantalla anterior.
+6. Se agregó un botón "+" circular en el header del Feed (en `app/(tabs)/_layout.tsx`) para poder navegar a esta pantalla.
+
+**Correcciones manuales / Decisiones:**
+- Se decidió usar `KeyboardAvoidingView` para que el teclado no tape los campos del formulario en iOS.
+- Se agregó el botón "+" en el header del Feed ya que sin él no había forma de acceder al formulario desde la app.
+- Por ahora el botón "Guardar" solo muestra una alerta; la persistencia con AsyncStorage se conectará en T06.
+
+**Cambios Realizados:**
+- Se marcó T05 como completada en `tasks.md`.
+- Creación de `app/log-workout.tsx`.
+- Modificación de `app/(tabs)/_layout.tsx` (botón "+" en el header).
+
+### T06 - Integración de Formulario con AsyncStorage
+
+**Prompt:** "si, puedes continuar" (Autorización para iniciar T06).
+
+**Respuesta de la IA:** 
+1. Instalé `@react-native-async-storage/async-storage` a través de Expo.
+2. Creé el archivo `services/storage.ts` con funciones `saveWorkout` y `getMyWorkouts` para manejar el guardado local de una lista de entrenamientos.
+3. Conecté el formulario en `app/log-workout.tsx`: al darle a "Guardar", se genera un nuevo `Workout` (con id único, datos del formulario y fecha actual) y se guarda en AsyncStorage antes de mostrar la alerta y volver.
+
+**Cambios Realizados:**
+- Se marcó T06 como completada en `tasks.md`.
+- Instalación de dependencia AsyncStorage.
+- Creación de `services/storage.ts`.
+- Modificación de `app/log-workout.tsx`.
+
+### T07 - Pantalla Profile
+
+**Prompt:** Continuación automática tras T06.
+
+**Respuesta de la IA:** 
+Reescribí `app/(tabs)/profile.tsx` para mostrar la información del usuario actual (nombre y un avatar generado con la inicial) y la lista de entrenamientos que guardó localmente.
+Utilicé `useFocusEffect` de `expo-router` para recargar los entrenamientos desde `AsyncStorage` cada vez que el usuario ingresa a esta pestaña (así si acaba de crear uno en el formulario, aparece inmediatamente). 
+Se reutilizaron los componentes `LoadingSpinner`, `EmptyState` (cuando no hay entrenamientos creados todavía) y `WorkoutCard`.
+
+**Cambios Realizados:**
+- Se marcó T07 como completada en `tasks.md`.
+- Reescritura completa de `app/(tabs)/profile.tsx`.
+
+## Segunda revisión del usuario y Cambio de Agente
+
+**Prompt:** "Muy bien gemini, necesito que analices todos los logs que hizo cloud, y sigas las mismas directivas que cloud con este proyecto, ni mas ni menos."
+
+**Resultado de la revisión y Cambio:** Se retoma el agente **Google Gemini 3.1 Pro (High)** para continuar desde aquí y seguir exactamente las mismas directivas que el agente anterior. T06 y T07 fueron implementadas correctamente por Claude.
