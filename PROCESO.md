@@ -275,3 +275,219 @@ Todas las respuestas están. Ahora falta que las analicemos juntos en clase.
 ---
 
 # Comienzo del proceso de desarrollo y toma de decisiones
+
+## Etapa 2: Especificación
+
+### 2.2 Sistema de Enrutamiento: expo-router
+
+**Pregunta:** ¿Qué es `expo-router` y cómo gestiona la navegación en aplicaciones Expo?
+
+**Respuesta:**
+
+`expo-router` es un sistema para navegar entre pantallas. Es muy simple: los archivos que pones en la carpeta `app/` se convierten automáticamente en rutas. Por ejemplo, si creas `app/profile.tsx`, automáticamente tienes la ruta `/profile`.
+
+Si quieres parámetros (como un ID), usas corchetes: `[id].tsx`.
+
+**Fuente:** [Expo Router Introduction](https://docs.expo.dev/router/introduction/)
+
+### 2.3 Criterios de Adopción y Limitaciones
+
+**Pregunta:** ¿Cuándo es recomendable utilizar Expo? ¿Cuáles son sus limitaciones técnicas?
+
+**Respuesta:**
+
+**Cuándo usar Expo:**
+
+- Cuando es tu primer proyecto
+- Cuando quieres empezar rápido
+- Cuando no necesitas cosas muy complicadas del teléfono
+
+**Limitaciones:**
+
+- Expo Go solo tiene ciertos módulos nativos. Si necesitas algo más específico, tienes que "expulsar" el proyecto, lo que hace todo más complicado.
+
+**Fuente:** [Expo Documentation](https://docs.expo.dev/)
+
+---
+
+## 3. Spec-Driven Development (SDD)
+
+### 3.1 Fundamentos y Contexto de Surgimiento
+
+**Pregunta:** ¿Qué es el desarrollo guiado por especificaciones? ¿Por qué ha emergido junto con los agentes de inteligencia artificial? ¿Qué es el denominado "vibe coding" y qué problemas identifica?
+
+**Respuesta:**
+
+**SDD (Spec-Driven Development)** significa: primero escribes QIÚE quieres hacer (la especificación), y después escribes el código para hacerlo.
+
+Apareció con la IA porque los agentes (como ChatGPT) pueden generar código si le das una especificación clara.
+
+**Vibe Coding** es lo opuesto: dejas que la IA escriba código sin planeación. Eso produce código feo, desorganizado y con errores. Problemas:
+
+1. No sabes por qué se hizo así
+2. Es difícil de arreglar después
+3. Tiene muchos errores
+
+**Fuente:** [GitHub Spec Kit Documentation](https://github.github.io/spec-kit/)
+
+### 3.2 Flujo de Trabajo Estándar
+
+**Pregunta:** ¿Cuál es el flujo típico de SDD? (reglas del proyecto → especificación → plan técnico → tareas → implementación)
+
+**Respuesta:**
+
+El flujo es así:
+
+1. **Reglas del proyecto:** Define las reglas básicas (qué tecnologías usar, cómo nombramos las cosas, etc.)
+2. **Especificación:** Escribes QUÉ quieres hacer (historias, pantallas, qué debe pasar)
+3. **Plan técnico:** Defines CÓMO lo vas a hacer (archivos, carpetas, estructura)
+4. **Tareas:** Divides todo en tareas pequeñas
+5. **Implementación:** Codificas con ayuda de la IA
+
+**Fuente:** [GitHub Spec Kit Repository](https://github.com/github/spec-kit)
+
+### 3.3 Ecosistema de Herramientas
+
+**Pregunta:** ¿Qué herramientas existen para SDD? Investigar al menos GitHub Spec Kit y una alternativa (por ejemplo, Kiro). ¿Con qué agentes de IA funcionan estas herramientas?
+
+**Respuesta:**
+
+**GitHub Spec Kit:** Es una herramienta de línea de comandos que te ayuda a crear especificaciones y planes a partir de una descripción. Funciona con Claude, GPT y Gemini.
+
+**Kiro:** Similar a Spec Kit, pero está integrada mejor en el editor Cursor.
+
+Ambas funcionan con cualquier IA (Claude Code, GitHub Copilot, Cursor, etc.).
+
+**Fuentes:**
+
+- [GitHub Spec Kit](https://github.github.io/spec-kit/)
+- [Kiro](https://kiro.dev/)
+
+---
+
+## 4. Agentes de Código y Skills
+
+### 4.1 Definición y Diferenciación
+
+**Pregunta:** ¿Qué es un agente de código (Claude Code, GitHub Copilot, Cursor, Gemini CLI) y cómo se diferencia de un asistente conversacional estándar?
+
+**Respuesta:**
+
+Un **agente de código** es una IA que puede hacer mucho más que un chat normal:
+
+- Lee y modifica archivos de tu proyecto
+- Ejecuta comandos en la terminal
+- Entiende todo el contexto del proyecto
+- Hace varias cosas en sequence sin que tengas que estar dándole órdenes
+
+Un chat normal solo responde preguntas. No puede tocar tus archivos ni ejecutar nada.
+
+**Fuente:** [Claude Code Documentation](https://code.claude.com/)
+
+### 4.2 Archivos de Contexto
+
+**Pregunta:** ¿Cuál es la funcionalidad de archivos de contexto como `AGENTS.md` o `CLAUDE.md`?
+
+**Respuesta:**
+
+Estos archivos son como "reglas" que le das a la IA. Le dicen:
+
+- Qué tecnologías usar
+- Cómo nombrar las cosas
+- Qué está permitido y qué no
+- Cómo quieres que escriba el código
+
+Cuando abres un proyecto, la IA lee estos archivos automáticamente y los sigue.
+
+**Fuente:** [Claude Code Documentation](https://code.claude.com/)
+
+### 4.3 Sistema de Skills
+
+**Pregunta:** ¿Qué son las skills de un agente? ¿Dónde se obtienen skills desarrolladas por la comunidad y cuál es el procedimiento de instalación?
+
+**Respuesta:**
+
+**Skills** son como "superpoderes" para la IA. Son herramientas especializadas para hacer cosas específicas, como:
+
+- Generar componentes
+- Configurar navegación
+- Hacer autenticación
+- etc.
+
+**Dónde conseguirlas:** En GitHub o en los marketplaces de editores como Cursor.
+
+**Cómo instalarlas:** Generalmente copias los archivos a una carpeta especial (como `.cursor/skills/`) o usas un comando del editor para instalarlas.
+
+**Fuente:** [Cursor Skills Reference](https://cursor.com/docs/skills.md)
+
+---
+
+## 5. Mocks
+
+### 5.1 Concepto y Aplicabilidad
+
+**Pregunta:** ¿Qué es un mock? ¿Cómo permite desarrollar una interfaz completa sin la disponibilidad de un backend funcional?
+
+**Respuesta:**
+
+Un **mock** son datos falsos que simula una API real. Es útil porque:
+
+- El backend puede no estar listo, pero vos ya podes trabajar en la app
+- Puedes probar diferentes escenarios (datos vacíos, errores, etc.)
+- Es más rápido desarrollar en paralelo
+
+Es como practicar con un enemigo de práctica antes de enfrentarse al enemigo real.
+
+**Fuente:** [React Native Testing Documentation](https://reactnative.dev/docs/testing)
+
+### 5.2 Estrategias de Implementación en React Native
+
+**Pregunta:** ¿Qué estrategias existen en React Native para implementar mocks? (JSON estático, servicios simulados con `Promise` + `setTimeout`, `AsyncStorage`)
+
+**Respuesta:**
+
+Hay 3 formas de hacer mocks:
+
+**1. JSON Estático:** Tienes un archivo .json con datos que usas directamente. Muy simple pero no simula la latencia de una API.
+
+**2. Promise + setTimeout:** Haces una función async que retorna datos después de un tiempo (simula que la API demora). Es la forma más realista y la más usada.
+
+**3. AsyncStorage:** Guardas datos localmente en el teléfono para simular una base de datos. Útil si quieres probar que los datos persisten.
+
+La mejor es la de **Promise + setTimeout** porque es más realista.
+
+**Fuentes:**
+
+- [React Native Testing Documentation](https://reactnative.dev/docs/testing)
+- [Expo Router Testing Guide](https://docs.expo.dev/router/reference/testing/)
+
+---
+
+## Notas Finales
+
+Todas las respuestas están. Ahora falta que las analicemos juntos en clase.
+
+---
+
+# Comienzo del proceso de desarrollo y toma de decisiones
+
+## Etapa 2: Especificación
+
+**Prompt:** "queremos crear algo como Liftoff es una aplicación de gimnasio que no solo permite a los usuarios seguir sus entrenamientos, sino que también actúa como una plataforma social donde pueden conectar, competir y compartir su experiencia fitness con amigos y personas que comparten una mentalidad similar."
+
+**Respuesta de la IA:** Propuse una especificación completa (guardada en `spec.md`) que incluye 4 historias de usuario clave, 4 pantallas obligatorias (Feed, Workout Detail, Log Workout, Profile) y el uso de `AsyncStorage` para persistencia local. Se excluyó explícitamente el backend real y el login según las reglas del proyecto.
+
+**Cambios Realizados:**
+- Instalación de la herramienta `openspec` como dependencia de desarrollo.
+- Creación y redacción inicial del archivo `spec.md`.
+
+## Etapa 3: Plan técnico y tareas
+
+**Prompt:** "Ok. Te voy a detallar lo que se nos hizo saber en clase para que tengas una idea clara del proceso que vamos a seguir... Una vez hayas leido y analizado todo esto, podemos empezar con la primer parte del desarrollo"
+
+**Respuesta de la IA:** Confirmé la adopción estricta de las reglas del proyecto: pedir permiso antes de hacer commit/push, registrar cada prompt y cambio en `PROCESO.md`, y sobreescribir `spec.md` cuando sea necesario. A continuación, generé automáticamente el plan técnico y la división de tareas basándome en la especificación aprobada.
+
+**Cambios Realizados:**
+- Se actualizó `PROCESO.md` registrando los pasos de la Etapa 2 y Etapa 3.
+- Se completó el archivo `plan.md` con la arquitectura de carpetas, estrategia de navegación (Tabs + Stack), gestión de estado y mocks.
+- Se completó el archivo `tasks.md` dividiendo el proyecto en 8 tareas atómicas, desde el setup de tipos hasta el refinamiento final, pasando por la lógica de Mocks y AsyncStorage.
