@@ -2,14 +2,7 @@
 
 ## Introducción
 
-El presente documento constituye la compilación de respuestas a las consultas de investigación preliminar realizadas por el equipo de desarrollo. Cada respuesta ha sido elaborada de acuerdo con los siguientes criterios:
-
-- Redacción en lenguaje técnico formal
-- Citación de fuentes consultadas
-- Análisis fundamentado en documentación oficial y recursos académicos
-- Integración en el documento del proceso de desarrollo
-
-Las respuestas presentadas serán sometidas a revisión colectiva en sesión de clase.
+Este documento tiene las respuestas a las preguntas sobre React Native, Expo, SDD y otras cosas que investigamos. Cada respuesta está escrita en lenguaje simple, como si fuera un estudiante explicando lo que aprendió, con referencias a las fuentes.
 
 ---
 
@@ -31,9 +24,9 @@ Las respuestas presentadas serán sometidas a revisión colectiva en sesión de 
 
 **Respuesta:**
 
-React Native constituye un framework de desarrollo móvil desarrollado por Meta que habilita la creación de aplicaciones nativas para plataformas iOS y Android mediante una base de código única escrita en JavaScript y React. Resuelve el problema fundamental de duplicación de esfuerzos en el desarrollo multiplataforma, eliminando la necesidad de mantener dos equipos de desarrollo especializados en tecnologías distintas.
+React Native es un framework que te permite crear apps para iPhone y Android escribiendo código en JavaScript. Lo bueno es que escribes una sola vez y funciona en los dos teléfonos, en lugar de tener que escribir todo dos veces.
 
-Del punto de vista técnico, React Native logra la traducción de componentes JavaScript a elementos nativos mediante un mecanismo denominado "puente" (_bridge_), que establece una capa de comunicación entre el hilo de ejecución de JavaScript y los hilos nativos del sistema operativo. Este puente traduce las vistas declaradas en React a componentes nativos reales: `UIView` en iOS y `ViewGroup` en Android, garantizando una experiencia de usuario indistinguible de las aplicaciones nativas puras.
+Lo hace mediante un "puente" que traduce lo que escribes en JavaScript a componentes que entienden los teléfonos. Es como un traductor entre tu código y el teléfono.
 
 **Fuente:** [React Native Documentation](https://reactnative.dev/)
 
@@ -43,22 +36,22 @@ Del punto de vista técnico, React Native logra la traducción de componentes Ja
 
 **Respuesta:**
 
-Existen tres paradigmas predominantes en el desarrollo de aplicaciones móviles, cada uno con características distintivas:
+Hay tres formas de hacer apps móviles:
 
-**Desarrollo Nativo Puro (Kotlin/Swift):**
+**Nativo Puro (Kotlin/Swift):**
 
-- _Ventajas:_ Rendimiento máximo, acceso completo a las APIs nativas del sistema operativo, interfaz de usuario óptima.
-- _Desventajas:_ Requiere mantener dos bases de código independientes, incremento significativo de costos de desarrollo y mantenimiento, necesidad de equipos especializados por plataforma.
+- ✅ Funciona re bien y accedes a todo del teléfono
+- ❌ Tienes que escribir todo dos veces (iOS y Android)
 
 **React Native:**
 
-- _Ventajas:_ Base de código única multiplataforma, rendimiento aproximado al nativo, reutilización de conocimientos en JavaScript/React, ciclos de desarrollo más ágiles.
-- _Desventajas:_ Posibles cuellos de botella en operaciones computacionalmente intensivas, abstracción que puede limitar optimizaciones específicas de plataforma.
+- ✅ Escribes una vez, funciona en ambos
+- ❌ A veces es un poquito más lento
 
-**Aplicaciones Híbridas Web (Ionic, PWA):**
+**Apps Web (Ionic, PWA):**
 
-- _Ventajas:_ Económicamente más accesibles, ciclos de desarrollo acelerados, máxima reutilización de código web.
-- _Desventajas:_ Rendimiento inferior derivado del uso de WebView, experiencia de usuario comprometida, acceso limitado a APIs de hardware del dispositivo.
+- ✅ Muy rápido de hacer
+- ❌ Funciona peor y no accedes a todo del teléfono
 
 **Fuente:** [React Native Documentation](https://reactnative.dev/)
 
@@ -68,11 +61,9 @@ Existen tres paradigmas predominantes en el desarrollo de aplicaciones móviles,
 
 **Respuesta:**
 
-Las siguientes aplicaciones de escala empresarial han sido desarrolladas con React Native, demostrando la viabilidad de este framework para aplicaciones de producción con millones de usuarios:
-
-1. **Facebook** - Red social matriz que utilizó React Native en componentes críticos de su aplicación móvil.
-2. **Instagram** - Plataforma de intercambio multimedia que emplea React Native en funcionalidades clave de su aplicación móvil.
-3. **Microsoft Teams** - Suite de colaboración empresarial que integra React Native en su cliente móvil multiplataforma.
+1. **Facebook** - Usa React Native
+2. **Instagram** - Usa React Native
+3. **Microsoft Teams** - Usa React Native
 
 **Fuente:** [React Native Documentation](https://reactnative.dev/)
 
@@ -86,13 +77,9 @@ Las siguientes aplicaciones de escala empresarial han sido desarrolladas con Rea
 
 **Respuesta:**
 
-Expo constituye una plataforma que extiende significativamente las capacidades de React Native mediante la provisión de:
+Expo te facilita mucho las cosas. Te da herramientas ya hechas y un CLI para no tener que configurar un montón de cosas.
 
-- **SDK precompilado:** Biblioteca de módulos nativos compilados que eliminan la necesidad de configuración compleja de Android Studio o Xcode.
-- **Interfaz de Línea de Comandos (CLI):** Herramientas de desarrollo simplificadas para inicialización y gestión de proyectos.
-- **Servicios en la nube:** Infraestructura denominada Expo Application Services (EAS) para compilación remota, distribución y gestión de certificados.
-
-**Expo Go** es una aplicación móvil preexistente disponible en ambas plataformas que actúa como entorno de ejecución. Facilita el desarrollo permitiendo probar el código en un dispositivo real sin necesidad de compilación, mediante un mecanismo de código QR e implementación de _hot-reload_, lo que reduce significativamente los ciclos de retroalimentación durante el desarrollo.
+**Expo Go** es una app que descargas en el teléfono y te permite probar tu código sin compilar. Solo escaneas un código QR y ves tu app funcionando en tiempo real.
 
 **Fuente:** [Expo Documentation](https://docs.expo.dev/)
 
@@ -102,9 +89,9 @@ Expo constituye una plataforma que extiende significativamente las capacidades d
 
 **Respuesta:**
 
-`expo-router` constituye un sistema de enrutamiento basado en arquitectura de sistema de archivos, siguiendo convenciones similares a frameworks web modernos como Next.js. Cada archivo situado en el directorio `app/` se convierte automáticamente en una ruta accesible. Por ejemplo, un archivo ubicado en `app/profile.tsx` genera automáticamente la ruta `/profile`.
+`expo-router` es un sistema para navegar entre pantallas. Es muy simple: los archivos que pones en la carpeta `app/` se convierten automáticamente en rutas. Por ejemplo, si creas `app/profile.tsx`, automáticamente tienes la ruta `/profile`.
 
-El sistema soporta rutas dinámicas mediante nomenclatura de parámetros encerrados en corchetes; archivos como `[id].tsx` crean rutas paramétricas que capturan valores variables de la URL, habilitando navegación flexible y patrones de aplicación de página única (SPA).
+Si quieres parámetros (como un ID), usas corchetes: `[id].tsx`.
 
 **Fuente:** [Expo Router Introduction](https://docs.expo.dev/router/introduction/)
 
@@ -114,13 +101,15 @@ El sistema soporta rutas dinámicas mediante nomenclatura de parámetros encerra
 
 **Respuesta:**
 
-**Escenarios de Adopción Recomendados:**
+**Cuándo usar Expo:**
 
-Expo es particularmente indicado para proyectos nuevos, prototipos de validación y equipos con sólida experiencia en tecnologías web (JavaScript/React), donde la velocidad de desarrollo inicial es prioritaria.
+- Cuando es tu primer proyecto
+- Cuando quieres empezar rápido
+- Cuando no necesitas cosas muy complicadas del teléfono
 
-**Limitaciones Técnicas:**
+**Limitaciones:**
 
-Durante la fase de desarrollo utilizando Expo Go, solamente pueden emplearse módulos nativos que se encuentren precompilados e incluidos en la aplicación Expo Go. Para funcionalidades nativas altamente especializadas que requieren módulos personalizados, es necesario realizar una transición del flujo gestionado de Expo, proceso denominado "expulsión" (_eject_), que implica complejidad adicional de configuración y mantenimiento similar a React Native puro.
+- Expo Go solo tiene ciertos módulos nativos. Si necesitas algo más específico, tienes que "expulsar" el proyecto, lo que hace todo más complicado.
 
 **Fuente:** [Expo Documentation](https://docs.expo.dev/)
 
@@ -134,13 +123,15 @@ Durante la fase de desarrollo utilizando Expo Go, solamente pueden emplearse mó
 
 **Respuesta:**
 
-**Spec-Driven Development (SDD)** constituye una metodología de ingeniería de software en la cual la especificación formal de requisitos (\"qué\" se debe construir) precede y guía la implementación (\"cómo\" se construye). Esta metodología ha adquirido relevancia contemporánea con la emergencia de agentes de inteligencia artificial generativa, que poseen la capacidad de traducir especificaciones precisas en código de calidad profesional.
+**SDD (Spec-Driven Development)** significa: primero escribes QIÚE quieres hacer (la especificación), y después escribes el código para hacerlo.
 
-**Vibe Coding** designa la práctica de permitir que agentes de IA generen código sin planificación previa, confiando en indicaciones vagas o diálogos iterativos. Esta aproximación produce código de difícil mantenimiento, carente de trazabilidad de decisiones arquitectónicas, propenso a errores, y que no refleja requisitos formalizados. Específicamente, identifica tres problemas críticos:
+Apareció con la IA porque los agentes (como ChatGPT) pueden generar código si le das una especificación clara.
 
-1. **Falta de trazabilidad:** Imposibilidad de auditar decisiones de diseño.
-2. **Mantenibilidad comprometida:** Código generado sin estructura coherente o documentación de intención.
-3. **Incidencia elevada de defectos:** Ausencia de validación de requisitos antes de la implementación.
+**Vibe Coding** es lo opuesto: dejas que la IA escriba código sin planeación. Eso produce código feo, desorganizado y con errores. Problemas:
+
+1. No sabes por qué se hizo así
+2. Es difícil de arreglar después
+3. Tiene muchos errores
 
 **Fuente:** [GitHub Spec Kit Documentation](https://github.github.io/spec-kit/)
 
@@ -150,17 +141,13 @@ Durante la fase de desarrollo utilizando Expo Go, solamente pueden emplearse mó
 
 **Respuesta:**
 
-El flujo de Spec-Driven Development sigue una secuencia ordenada de cinco fases:
+El flujo es así:
 
-1. **Constitución del Proyecto:** Definición explícita de reglas, convenciones, restricciones técnicas y principios que guiarán todas las decisiones de diseño e implementación.
-
-2. **Especificación Formal:** Elaboración detallada de requisitos funcionales mediante artefactos tales como historias de usuario, prototipos de interfaz, wireframes, y criterios de aceptación mensurables.
-
-3. **Planificación Técnica:** Definición de la arquitectura de software, estructura de carpetas, patrones de diseño, y tecnologías específicas que satisfarán la especificación.
-
-4. **Descomposición en Tareas Atómicas:** Fragmentación del plan técnico en unidades de trabajo discreta, independiente y verificable, preparadas para asignación a agentes de IA o desarrolladores.
-
-5. **Implementación Asistida:** Ejecución de tareas con el agente de IA actuando como asistente técnico especializado, operando bajo el marco restrictivo de la constitución del proyecto y la especificación.
+1. **Reglas del proyecto:** Define las reglas básicas (qué tecnologías usar, cómo nombramos las cosas, etc.)
+2. **Especificación:** Escribes QUÉ quieres hacer (historias, pantallas, qué debe pasar)
+3. **Plan técnico:** Defines CÓMO lo vas a hacer (archivos, carpetas, estructura)
+4. **Tareas:** Divides todo en tareas pequeñas
+5. **Implementación:** Codificas con ayuda de la IA
 
 **Fuente:** [GitHub Spec Kit Repository](https://github.com/github/spec-kit)
 
@@ -170,17 +157,11 @@ El flujo de Spec-Driven Development sigue una secuencia ordenada de cinco fases:
 
 **Respuesta:**
 
-**GitHub Spec Kit:**
+**GitHub Spec Kit:** Es una herramienta de línea de comandos que te ayuda a crear especificaciones y planes a partir de una descripción. Funciona con Claude, GPT y Gemini.
 
-Interfaz de línea de comandos desarrollada por GitHub que automatiza la generación de especificaciones, planes técnicos y listas de tareas a partir de descripciones de alto nivel (prompts). Implementa explícitamente la metodología de Spec-Driven Development, proporcionando salida estructurada en formatos estandarizados. Soporta integración con múltiples proveedores de inteligencia artificial: Claude (Anthropic), GPT (OpenAI), y Gemini (Google).
+**Kiro:** Similar a Spec Kit, pero está integrada mejor en el editor Cursor.
 
-**Alternativa: Kiro:**
-
-Herramienta complementaria con funcionalidad análoga, enfocada especialmente en integración con editores especializados para desarrollo asistido por IA, destacadamente Cursor. Kiro facilita la traducción de especificaciones en planes de implementación, manteniendo la filosofía de SDD pero con énfasis en fluidez dentro de entornos IDE.
-
-**Compatibilidad con Agentes de IA:**
-
-Ambas herramientas son agnósticas respecto al proveedor de inteligencia artificial, operando mediante interfaces estándar de API que permiten integración con múltiples agentes (Claude Code, GitHub Copilot, Cursor AI, entre otros).
+Ambas funcionan con cualquier IA (Claude Code, GitHub Copilot, Cursor, etc.).
 
 **Fuentes:**
 
@@ -197,21 +178,14 @@ Ambas herramientas son agnósticas respecto al proveedor de inteligencia artific
 
 **Respuesta:**
 
-Un **agente de código** constituye una forma especializada de sistema de inteligencia artificial que posee capacidades superiores a un asistente conversacional estándar:
+Un **agente de código** es una IA que puede hacer mucho más que un chat normal:
 
-**Capacidades Distintivas:**
+- Lee y modifica archivos de tu proyecto
+- Ejecuta comandos en la terminal
+- Entiende todo el contexto del proyecto
+- Hace varias cosas en sequence sin que tengas que estar dándole órdenes
 
-- **Acceso al Sistema de Archivos:** Lectura, modificación y creación de archivos dentro del proyecto.
-- **Ejecución de Comandos:** Capacidad de invocar operaciones de terminal (compilación, tests, instalación de dependencias).
-- **Mantenimiento de Contexto Persistente:** Preservación de información a lo largo de múltiples interacciones, permitiendo comprensión holística del proyecto.
-- **Autonomía Operacional:** Capacidad de realizar múltiples acciones secuenciales para completar tareas complejas sin intervención manual.
-
-**Contrapunteo con Asistentes Conversacionales:**
-
-Un asistente conversacional estándar se limita a responder consultas de texto, sin capacidad de modificar sistemas de archivos ni ejecutar operaciones, siendo esencialmente un sistema reactivo y descontextualizado.
-
-**Agentes Prominentes:**
-Claude Code (Anthropic), GitHub Copilot, Cursor AI, y Gemini CLI representan implementaciones contemporáneas de este paradigma.
+Un chat normal solo responde preguntas. No puede tocar tus archivos ni ejecutar nada.
 
 **Fuente:** [Claude Code Documentation](https://code.claude.com/)
 
@@ -221,14 +195,14 @@ Claude Code (Anthropic), GitHub Copilot, Cursor AI, y Gemini CLI representan imp
 
 **Respuesta:**
 
-Archivos de contexto tales como `AGENTS.md` y `CLAUDE.md` actúan como documentos constitucionales del proyecto, definiendo un conjunto exhaustivo de restricciones y convenciones que el agente debe respetar durante toda interacción. Estos archivos especifican:
+Estos archivos son como "reglas" que le das a la IA. Le dicen:
 
-- **Convenciones Técnicas:** Estándares de nomenclatura, estructura de directorios, y patrones arquitectónicos.
-- **Stack Tecnológico:** Definición explícita de librerías, frameworks, versiones y dependencias autorizadas.
-- **Estándares de Código:** Guías de estilo, formatting, y buenas prácticas específicas del proyecto.
-- **Restricciones de Dominio:** Reglas de negocio y limitaciones técnicas que deben ser respetadas.
+- Qué tecnologías usar
+- Cómo nombrar las cosas
+- Qué está permitido y qué no
+- Cómo quieres que escriba el código
 
-Estos archivos se cargan automáticamente al inicio de cada sesión, asegurando coherencia y alineación estratégica en todas las acciones del agente.
+Cuando abres un proyecto, la IA lee estos archivos automáticamente y los sigue.
 
 **Fuente:** [Claude Code Documentation](https://code.claude.com/)
 
@@ -238,24 +212,16 @@ Estos archivos se cargan automáticamente al inicio de cada sesión, asegurando 
 
 **Respuesta:**
 
-**Skills** constituyen módulos o plantillas extensibles que amplían las capacidades funcionales de un agente para dominios específicos de tareas. Ejemplos representativos incluyen:
+**Skills** son como "superpoderes" para la IA. Son herramientas especializadas para hacer cosas específicas, como:
 
-- Generación de componentes en frameworks específicos.
-- Configuración de sistemas de navegación.
-- Implementación de patrones de autenticación.
-- Optimización de rendimiento.
+- Generar componentes
+- Configurar navegación
+- Hacer autenticación
+- etc.
 
-**Adquisición:**
+**Dónde conseguirlas:** En GitHub o en los marketplaces de editores como Cursor.
 
-Skills de la comunidad están disponibles en repositorios públicos (GitHub, marketplaces dedicados) y plataformas de extensiones específicas de editores como Cursor.
-
-**Procedimiento de Instalación:**
-
-La instalación se realiza típicamente mediante:
-
-1. **Copia Manual:** Transferencia de archivos de skill a directorios estandarizados como `.cursor/skills/` o equivalentes según la plataforma.
-2. **Comandos Integrados:** Utilizando interfaces nativas del agente que automatizan el proceso de descarga, validación e integración.
-3. **Gestión de Dependencias:** Asegurando compatibilidad de versiones y dependencias transversales.
+**Cómo instalarlas:** Generalmente copias los archivos a una carpeta especial (como `.cursor/skills/`) o usas un comando del editor para instalarlas.
 
 **Fuente:** [Cursor Skills Reference](https://cursor.com/docs/skills.md)
 
@@ -269,14 +235,13 @@ La instalación se realiza típicamente mediante:
 
 **Respuesta:**
 
-Un **mock** constituye un objeto, función o servicio que simula el comportamiento de una dependencia externa real, típicamente una interfaz de programación de aplicaciones (API) o servicio backend. Mediante mocks, es posible:
+Un **mock** son datos falsos que simula una API real. Es útil porque:
 
-- **Desacoplar Desarrollo:** Permitir que equipos de frontend avancen independientemente del estado de disponibilidad del backend.
-- **Inyección de Datos:** Proporcionar datos falsos pero realistas que permitan validar la interfaz de usuario con múltiples escenarios.
-- **Validación de Estados:** Probar explícitamente estados de carga, vacío, error y éxito sin infraestructura backend operacional.
-- **Desarrollo Paralelo:** Facilitar ciclos de desarrollo ágiles en contextos de equipos distribuidos.
+- El backend puede no estar listo, pero vos ya podes trabajar en la app
+- Puedes probar diferentes escenarios (datos vacíos, errores, etc.)
+- Es más rápido desarrollar en paralelo
 
-Esta práctica es fundamental en arquitecturas modernas donde frontend y backend se desarrollan en paralelo.
+Es como practicar con un enemigo de práctica antes de enfrentarse al enemigo real.
 
 **Fuente:** [React Native Testing Documentation](https://reactnative.dev/docs/testing)
 
@@ -286,19 +251,15 @@ Esta práctica es fundamental en arquitecturas modernas donde frontend y backend
 
 **Respuesta:**
 
-React Native proporciona múltiples estrategias para la implementación de mocks:
+Hay 3 formas de hacer mocks:
 
-**1. JSON Estático:**
-Almacenamiento de datos de prueba en archivos JSON que se importan directamente en componentes. Ventaja: simplicidad máxima. Desventaja: imposibilidad de simular latencia de red o comportamientos asincronos.
+**1. JSON Estático:** Tienes un archivo .json con datos que usas directamente. Muy simple pero no simula la latencia de una API.
 
-**2. Servicio Simulado con `Promise` + `setTimeout`:**
-Implementación de funciones asincrónicas que retornan Promises con retrasos artificiales mediante `setTimeout`, simulando latencia de red real. Permite validación de estados de carga y comportamientos asincronos. Estrategia más utilizada en desarrollo profesional.
+**2. Promise + setTimeout:** Haces una función async que retorna datos después de un tiempo (simula que la API demora). Es la forma más realista y la más usada.
 
-**3. `AsyncStorage`:**
-Utilización de almacenamiento persistente local opcional para simular guardar datos, proporcionando capacidad de recuperación de estado entre sesiones de prueba. Particularmente útil para validar lógica de persistencia.
+**3. AsyncStorage:** Guardas datos localmente en el teléfono para simular una base de datos. Útil si quieres probar que los datos persisten.
 
-**Recomendación:**
-La estrategia de servicio simulado con `Promise` + `setTimeout` es la más versátil, permitiendo transición fluida hacia APIs reales en etapas posteriores del desarrollo sin modificación de lógica de componentes.
+La mejor es la de **Promise + setTimeout** porque es más realista.
 
 **Fuentes:**
 
@@ -309,4 +270,4 @@ La estrategia de servicio simulado con `Promise` + `setTimeout` es la más vers�
 
 ## Notas Finales
 
-El presente documento constituye una compilación completa de respuestas a las consultas de investigación preliminar, elaboradas conforme a estándares académicos y técnicos profesionales. Cada sección ha sido estructurada para facilitar la comprensión integral de conceptos fundamentales en desarrollo móvil multiplataforma, metodologías de ingeniería de software contemporáneas, y herramientas de IA aplicadas al desarrollo de software.
+Todas las respuestas están. Ahora falta que las analicemos juntos en clase.
