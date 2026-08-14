@@ -271,3 +271,7 @@ La mejor es la de **Promise + setTimeout** porque es más realista.
 ## Notas Finales
 
 Todas las respuestas están. Ahora falta que las analicemos juntos en clase.
+
+---
+
+# Comienzo del proceso de desarrollo y toma de decisiones
